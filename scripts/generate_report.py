@@ -20,7 +20,11 @@ API_BASE = os.environ.get(
     "ZHIPU_API_BASE", "https://open.bigmodel.cn/api/coding/paas/v4"
 )
 PRIMARY_MODEL = os.environ.get("ZHIPU_MODEL", "glm-5-turbo")
-FALLBACK_MODELS = [PRIMARY_MODEL] if PRIMARY_MODEL.startswith("nvidia/") else ["glm-5-turbo", "glm-4.7", "glm-4.7-flash"]
+FALLBACK_MODELS = (
+    [PRIMARY_MODEL, "nvidia/nemotron-3-ultra-550b-a55b"]
+    if PRIMARY_MODEL.startswith("nvidia/")
+    else ["glm-5-turbo", "glm-4.7", "glm-4.7-flash"]
+)
 MAX_TOKENS = 16384 if PRIMARY_MODEL.startswith("nvidia/") else 50000
 REQUEST_TIMEOUT = 480
 
