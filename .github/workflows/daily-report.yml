@@ -80,7 +80,7 @@ jobs:
         run: |
           if [ -n "$NVIDIA_API_KEY" ]; then
             export ZHIPU_API_BASE="https://integrate.api.nvidia.com/v1"
-            export ZHIPU_MODEL="nvidia/nemotron-3-ultra-550b-a55b"
+            export ZHIPU_MODEL="nvidia/nemotron-3.5-lightning-30b-a3b"
             API_KEY="$NVIDIA_API_KEY"
           elif [ -n "$ZHIPU_API_KEY" ]; then
             export ZHIPU_API_BASE="https://open.bigmodel.cn/api/coding/paas/v4"
